@@ -20,7 +20,7 @@ img { max-width: 100%; height: auto; }
 </head>
 <body>
 <h1>Bruņinieka misija</h1>
-<p id="noteikumi">Ieraksti bruņinieka dēvējumu un izvēlies cīņas vietu!</p>
+<p id="noteikumi">Ieraksti bruņinieka dēvējumu un izvēlies cīņas vietu! Katā gājienā tu saņēm 15 punktus.</p>
 <div class="panelis">
   <label for="vards">Bruņinieka dēvējums</label>
   <input id="vards" value="Meklētājs">
@@ -67,20 +67,21 @@ function izveleties(vieta) {
   const atlikusie = gajienuLimits - gajieni;
 
   // === 2. UZDEVUMS — PAPILDINI ŠEIT: pievieno izvēlēto vietu masīvam apmekletas ===
+  apmekletas.push(vieta);
 
   let zina = "";
 
   // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
   if (vieta === dargumuVieta) {
-    punkti = 10;
-    zina = "Uzvara! " + speletajs + " atrada dārgumus vietā: " + vieta + "!";
+    punkti = atlikusie * 10 + 15;
+    zina = "Tu pieveici ļaunumu! " + speletajs + " pieveici vietā: " + vieta + "!";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
     punkti = 0;
-    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies.";
+    zina = "Spēle beigusies, " + speletajs + "! Tu neesi nogalinājis ļaunumu.";
     beigas = true;
   } else {
-    zina = "Šeit dārgumu nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+    zina = "Šeit ir droši (" + vieta + "). palikušas vietas: " + atlikusie;
   }
 
   document.getElementById("atbilde").textContent = zina;
